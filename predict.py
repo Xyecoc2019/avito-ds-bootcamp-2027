@@ -11,13 +11,12 @@ import numpy as np
 import lightgbm as lgb
 
 from i2i_lib import DAY, load_base, item_index, user_index
-from make_requests import D
+from config import CACHE, DATA_DIR, OUTPUT_DIR
 from pipeline import (FEATURES, Static, build_features, log, make_candidates, user_context)
 
-CACHE = r"X:\project_non\bootcamp_w1_2027\cache"
 TEST_CUTOFF = -21600000000  # начало тестового окна (последние 6 часов лога)
 
-
+D = DATA_DIR
 def load_requests(base, name):
     import polars as pl
     df = pl.read_parquet(D + rf"\{name}.parquet")
@@ -32,7 +31,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", type=str, default="ranker.txt")
     ap.add_argument("--static-tag", type=str, default="test")
-    ap.add_argument("--out", type=str, default=r"X:\project_non\bootcamp_w1_2027\out")
+    ap.add_argument("--out", type=str, default=OUTPUT_DIR)
     ap.add_argument("--chunk", type=int, default=20000)
     ap.add_argument("--datasets", type=str, nargs="+", default=["requests", "requests_extra"])
     args = ap.parse_args()

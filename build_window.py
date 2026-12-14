@@ -10,8 +10,7 @@ from make_requests import build_labels, build_window_requests
 from pipeline import (FEATURES, Static, build_features, heuristic_score, log, make_candidates,
                        rank_from_scores, user_context)
 
-CACHE = r"X:\project_non\bootcamp_w1_2027\cache"
-
+from config import CACHE
 
 def cell_ids(base, ctx, req_anchor, geo_level="loc"):
     cell_mc = base["mc_code"][req_anchor].copy()

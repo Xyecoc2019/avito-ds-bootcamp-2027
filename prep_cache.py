@@ -8,11 +8,11 @@ import time
 import numpy as np
 import polars as pl
 
-D = r"X:\Downloads\bootcamp_w1_2027\bootcamp_w1_2027\public_dataset"
-CACHE = r"X:\project_non\bootcamp_w1_2027\cache"
+from config import CACHE, DATA_DIR
+
+D = DATA_DIR
 os.makedirs(CACHE, exist_ok=True)
 LOG = open(f"{CACHE}/prep.log", "a", buffering=1)
-
 ETYPE = {"view": 0, "favorite": 1, "first_text_message": 2}
 
 

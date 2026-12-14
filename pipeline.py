@@ -16,7 +16,7 @@ import scipy.sparse as sp
 from i2i_lib import (DAY, build_i2i, build_msg_cooc, item_stats, ndcg_at_k, ndcg_cond,
                      recall_at_k, recency_weight)
 
-CACHE = r"X:\project_non\bootcamp_w1_2027\cache"
+from config import CACHE
 LOG = open(f"{CACHE}/pipe.log", "a", buffering=1)
 SESSION_US = 60 * 60 * 1_000_000
 

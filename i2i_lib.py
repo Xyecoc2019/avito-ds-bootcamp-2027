@@ -8,7 +8,7 @@ import os
 import numpy as np
 import scipy.sparse as sp
 
-CACHE = r"X:\project_non\bootcamp_w1_2027\cache"
+from config import CACHE
 DAY = 24 * 3600 * 1_000_000
 
 W_TYPE = np.array([1.0, 3.0, 8.0], dtype=np.float32)  # view, favorite, first_text_message

@@ -9,7 +9,7 @@ import lightgbm as lgb
 from i2i_lib import DAY, ndcg_at_k, ndcg_cond, recall_at_k
 from pipeline import FEATURES, log
 
-CACHE = r"X:\project_non\bootcamp_w1_2027\cache"
+from config import CACHE
 
 
 def load_window(tag):

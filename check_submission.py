@@ -6,11 +6,9 @@ import numpy as np
 
 from i2i_lib import load_base
 from predict import load_requests
+from config import OUTPUT_DIR
 
-
-PROJECT = r"X:\project_non\bootcamp_w1_2027"
-OUT = PROJECT + r"\out"
-
+OUT = OUTPUT_DIR
 
 def main():
     print("Загрузка каталога...")

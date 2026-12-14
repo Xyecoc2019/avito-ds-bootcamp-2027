@@ -4,7 +4,9 @@ import polars as pl
 
 from i2i_lib import DAY, item_index, user_index
 
-D = r"X:\Downloads\bootcamp_w1_2027\bootcamp_w1_2027\public_dataset"
+from config import DATA_DIR
+
+D = DATA_DIR
 
 
 def load_test_requests(base):
