@@ -1,27 +1,30 @@
-
-
 # Dataset
 *.parquet
 
-# Cache and Python temporary files
+# Cache and generated artifacts
 /cache/
 /__pycache__/
 *.pyc
 *.npz
+*.npy
+*.log
 
-# Output: publish only answer_extra.csv
-/out/*
-!/out/answer_extra.csv
+# Models
+*.txt
+
+# Predictions
+/out/
+/out_verify/
 
 # Environments
 /venv/
 /.venv/
 
-# Logs
-*.log
-
-type .gitignore
-git status --short
-
-
-
+# Temporary files
+diag*.py
+check_contacts.py
+check_candidates.py
+dedup_submission.py
+evaluate.py
+explore.py
+fix_cand.py

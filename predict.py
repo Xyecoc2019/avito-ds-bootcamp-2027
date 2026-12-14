@@ -52,6 +52,19 @@ def main():
     model = lgb.Booster(model_file=f"{CACHE}/{args.model}")
     fidx = [FEATURES.index(f) for f in model.feature_name()]
 
+    # Все объявления, по которым пользователь когда-либо отправлял сообщение.
+    ev_user = np.asarray(base["ev_user"])
+    ev_item = np.asarray(base["ev_item"])
+    ev_type = np.asarray(base["ev_type"])
+
+    msg_mask = ev_type == 2
+    contacted_by_user = {}
+
+    for uu, ii in zip(ev_user[msg_mask], ev_item[msg_mask]):
+        contacted_by_user.setdefault(int(uu), set()).add(int(ii))
+
+    log(f"Загружены контакты пользователей: {len(contacted_by_user)}")
+
     for name in args.datasets:
         reqs = load_requests(base, name)
         n = len(reqs["request_id"])
@@ -67,6 +80,16 @@ def main():
             cell_mc = base["mc_code"][a]
             cell_geo = base["loc_code"][a]
             cands = make_candidates(base, static, ctx, u, a, tm, cell_mc, cell_geo)
+
+            # Исключаем все ранее контактированные объявления.
+            for i, user_idx in enumerate(u):
+                contacted = contacted_by_user.get(int(user_idx))
+                if contacted:
+                    cands[i] = np.asarray(
+                        [int(it) for it in cands[i] if int(it) not in contacted],
+                        dtype=np.int32
+                    )
+
             X, groups = build_features(base, static, ctx, a, tm, cands, cell_mc, cell_geo)
             sc = model.predict(X[:, fidx])
             off = 0

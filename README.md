@@ -1,24 +1,30 @@
-
 # Dataset
 *.parquet
 
-# Cache
+# Cache and generated artifacts
 /cache/
 /__pycache__/
 *.pyc
 *.npz
-
-# Output
-/out/*
-!/out/answer_extra.csv
+*.npy
+*.log
 
 # Models
-/cache/*.txt
 *.txt
+
+# Predictions
+/out/
+/out_verify/
 
 # Environments
 /venv/
 /.venv/
 
 # Temporary files
-*.log
+diag*.py
+check_contacts.py
+check_candidates.py
+dedup_submission.py
+evaluate.py
+explore.py
+fix_cand.py
