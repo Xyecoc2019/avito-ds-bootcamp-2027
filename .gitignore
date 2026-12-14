@@ -1,0 +1,27 @@
+
+
+# Dataset
+*.parquet
+
+# Cache and Python temporary files
+/cache/
+/__pycache__/
+*.pyc
+*.npz
+
+# Output: publish only answer_extra.csv
+/out/*
+!/out/answer_extra.csv
+
+# Environments
+/venv/
+/.venv/
+
+# Logs
+*.log
+
+type .gitignore
+git status --short
+
+
+
